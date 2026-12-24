@@ -1,0 +1,48 @@
+{
+  "title": "Website Tech Stack, Pricing & Contact Extractor Input",
+  "description": "Provide a list of website URLs or bare domains to extract tech stack fingerprints, commercial links, social profiles, and public business contact emails. Click Start with defaults to test on stripe.com and apify.com.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Website URLs or Domains",
+      "type": "array",
+      "description": "List of URLs or bare domains to enrich concurrently (e.g. 'https://stripe.com' or 'linear.app'). Bare domains default to https://.",
+      "editor": "stringList",
+      "prefill": [
+        "https://stripe.com",
+        "https://apify.com"
+      ],
+      "default": [
+        "https://stripe.com",
+        "https://apify.com"
+      ]
+    },
+    "probeCommercialPaths": {
+      "title": "Probe /llms.txt & /sitemap.xml",
+      "type": "boolean",
+      "description": "Issue lightweight HEAD/GET probes for /llms.txt and /sitemap.xml if not linked directly on the homepage.",
+      "prefill": true,
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Domains",
+      "type": "integer",
+      "description": "Number of websites processed concurrently (1-20).",
+      "minimum": 1,
+      "maximum": 20,
+      "prefill": 5,
+      "default": 5
+    },
+    "timeoutSeconds": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "number",
+      "description": "Per-request HTTP timeout in seconds (3-30).",
+      "minimum": 3,
+      "maximum": 30,
+      "prefill": 12,
+      "default": 12
+    }
+  },
+  "required": []
+}

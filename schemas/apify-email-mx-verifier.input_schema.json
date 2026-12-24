@@ -1,0 +1,53 @@
+{
+  "title": "Bulk Email & Domain MX Verifier Input",
+  "description": "Click Start with nothing configured (or send {} via API/MCP) to verify a 4-item sample: a normal address, google.com, a disposable address, and a typo domain.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "emails": {
+      "title": "Emails to Verify",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Email addresses to verify (e.g. 'jane@company.com'). Bare domains are also accepted here.",
+      "prefill": [
+        "hello@example.com",
+        "google.com",
+        "test@mailinator.com",
+        "user@gmial.com"
+      ],
+      "default": [
+        "hello@example.com",
+        "google.com",
+        "test@mailinator.com",
+        "user@gmial.com"
+      ]
+    },
+    "domains": {
+      "title": "Domains to Verify (Optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Bare domains to check for mail setup (MX/SPF/DMARC/provider), e.g. 'company.com'.",
+      "prefill": [],
+      "default": []
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent DNS Lookups",
+      "type": "integer",
+      "description": "Number of emails verified concurrently (1-100).",
+      "minimum": 1,
+      "maximum": 100,
+      "prefill": 20,
+      "default": 20
+    },
+    "dnsTimeoutSeconds": {
+      "title": "DNS Timeout (Seconds)",
+      "type": "number",
+      "description": "Per-query DNS timeout in seconds (1-20). Timed-out lookups are returned uncharged.",
+      "minimum": 1,
+      "maximum": 20,
+      "prefill": 5,
+      "default": 5
+    }
+  },
+  "required": []
+}

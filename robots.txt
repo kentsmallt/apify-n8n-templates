@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kentsmallt.github.io/apify-n8n-templates/sitemap.xml

@@ -1,0 +1,55 @@
+{
+  "title": "AI Readiness & GEO Website Auditor Input",
+  "description": "Click Start with nothing configured (or send {} via API/MCP) to run a 2-domain sample audit on apify.com and stripe.com.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Website URLs or Domains to Audit",
+      "type": "array",
+      "description": "List of URLs or bare domains to audit in parallel (e.g. 'https://stripe.com' or 'apify.com'). Bare domains automatically default to https://.",
+      "editor": "stringList",
+      "prefill": [
+        "https://apify.com",
+        "https://stripe.com"
+      ],
+      "default": [
+        "https://apify.com",
+        "https://stripe.com"
+      ]
+    },
+    "checkWellKnown": {
+      "title": "Check Agent/MCP .well-known Endpoints",
+      "type": "boolean",
+      "description": "Probe /.well-known/agent-skills, /.well-known/mcp.json, /.well-known/ai-plugin.json, and /.well-known/security.txt.",
+      "prefill": true,
+      "default": true
+    },
+    "checkPromptInjection": {
+      "title": "Scan for Hidden HTML Prompt-Injection Traps",
+      "type": "boolean",
+      "description": "Inspect hidden DOM elements (display:none, opacity:0, sr-only, HTML comments) for adversarial prompt-injection instructions targeting AI scrapers and agents.",
+      "prefill": true,
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Domains",
+      "type": "integer",
+      "description": "Number of domains audited concurrently (1-20).",
+      "minimum": 1,
+      "maximum": 20,
+      "prefill": 5,
+      "default": 5
+    },
+    "timeoutSeconds": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "number",
+      "description": "Per-request HTTP timeout in seconds (3-30).",
+      "minimum": 3,
+      "maximum": 30,
+      "prefill": 12,
+      "default": 12
+    }
+  },
+  "required": []
+}

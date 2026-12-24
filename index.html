@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Apify n8n Automation Templates (5 Ready-to-Import Workflows)</title>
+<meta name="description" content="Five free, ready-to-import n8n JSON workflow templates calling 0xnut6 Pay-Per-Event Apify Actors ($0.0005-$0.001/event) for email MX verification, Shopify intel, tech stack extraction, GEO audit, and MCP security.">
+<link rel="canonical" href="https://kentsmallt.github.io/apify-n8n-templates/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apify n8n Automation Templates">
+<meta property="og:title" content="Free Apify n8n Automation Templates (5 Ready-to-Import Workflows)">
+<meta property="og:description" content="Import 5 free n8n workflows for bulk email MX/SPF/DMARC verification, Shopify store intelligence, website tech &amp; contact extraction, AI GEO audits, and MCP security checks.">
+<meta property="og:url" content="https://kentsmallt.github.io/apify-n8n-templates/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Apify n8n Automation Templates (5 Ready-to-Import Workflows)">
+<meta name="twitter:description" content="5 free n8n workflows calling $0.0005-$0.001/event Apify Actors. Download JSON, add your Apify token, and run.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Apify n8n Automation Templates Pack",
+  "url": "https://kentsmallt.github.io/apify-n8n-templates/",
+  "description": "Five free, ready-to-import n8n JSON workflow templates for 0xnut6 Pay-Per-Event Apify Actors covering bulk email verification, Shopify store intelligence, website tech & contact extraction, AI readiness GEO audits, and MCP security auditing.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (n8n Cloud or Self-Hosted)",
+  "softwareVersion": "1.0.0",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "0xnut6 Tools",
+    "url": "https://kentsmallt.github.io/apify-n8n-templates/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to import an Apify Pay-Per-Event workflow into n8n",
+  "step": [
+    {"@type": "HowToStep", "name": "Download a workflow JSON", "text": "Download any of the five free n8n workflow JSON files from this page or grab the full release ZIP."},
+    {"@type": "HowToStep", "name": "Import into n8n", "text": "Open n8n, create a new workflow, click the top-right menu, choose Import from File, and select the downloaded JSON."},
+    {"@type": "HowToStep", "name": "Add your Apify API token", "text": "Configure an HTTP Header Auth credential in n8n with Authorization: Bearer &lt;APIFY_TOKEN&gt; (never hardcode tokens in exported JSON)."},
+    {"@type": "HowToStep", "name": "Edit inputs and execute", "text": "Update the Set Inputs node with your emails, Shopify store URLs, or domains and click Test Workflow to route clean flattened rows to Sheets, Slack, or your CRM."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these n8n workflow templates free?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. All five n8n workflow JSON files, Node.js snippets, Python snippets, and input schemas are MIT-licensed and free to download and modify. You only pay Apify Pay-Per-Event usage ($0.0005 to $0.001 per completed event) using your own Apify account."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do the workflows work on both n8n Cloud and self-hosted n8n?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every template uses standard built-in n8n nodes (Manual Trigger, Set, HTTP Request, Code, and IF) with zero community plugins required."}
+    },
+    {
+      "@type": "Question",
+      "name": "Are any API keys or secrets stored inside the JSON templates?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Every template uses placeholder environment/credential references only and is verified by automated hygiene tests to contain zero hardcoded tokens."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Apify n8n Templates", "item": "https://kentsmallt.github.io/apify-n8n-templates/"}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b1020;--surface:#121933;--surface2:#172042;--border:#26335e;--text:#eef2ff;--muted:#9fb0dc;--accent:#60a5fa;--accent2:#34d399;--warn:#fbbf24;--radius:12px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--border);background:rgba(11,16,32,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.nav{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;color:var(--text);font-size:1.05rem}
+.nav nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem}
+.nav nav a{color:var(--muted)}
+.nav nav a:hover,.nav nav a[aria-current="page"]{color:var(--text)}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:clamp(1.7rem,3.4vw,2.45rem);line-height:1.2;margin:0 0 12px}
+h2{font-size:1.35rem;margin:36px 0 14px}
+h3{font-size:1.08rem;margin:0 0 8px}
+p.lead{color:var(--muted);font-size:1.04rem;max-width:780px;margin:0 0 22px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.pill{background:var(--surface2);border:1px solid var(--border);color:var(--accent2);padding:4px 10px;border-radius:999px;font-size:.82rem;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.btn{display:inline-block;padding:10px 15px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:600;font-size:.9rem;cursor:pointer}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#081022}
+.btn.primary:hover{opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:var(--accent2);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.step strong{display:block;margin-bottom:6px;color:var(--accent)}
+.codebox{background:#090d1a;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;color:#dbeafe;margin:12px 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left}
+th{background:var(--surface2);color:var(--text);font-weight:600}
+td{color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.notice{background:var(--surface2);border-left:4px solid var(--accent2);padding:14px 16px;border-radius:8px;color:var(--muted);font-size:.92rem;margin:18px 0}
+footer{border-top:1px solid var(--border);padding:24px 20px;text-align:center;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="">⚡ Apify n8n Templates</a>
+    <nav aria-label="Primary">
+      <a href="#workflows" aria-current="page">5 Workflows</a>
+      <a href="#quickstart">Import Guide</a>
+      <a href="#mcp">MCP Setup</a>
+      <a href="#more-free-tools">More Free Tools</a>
+      <a href="https://apify.com/0xnut6" rel="noopener">Apify Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Free Apify n8n Automation Templates</h1>
+  <p class="lead">Five ready-to-import <strong>n8n</strong> JSON workflows wired to 0xnut6&rsquo;s public Pay-Per-Event Apify Actors ($0.0005&ndash;$0.001 per completed event). Download a JSON file, attach your Apify token, and route clean flattened rows to Google Sheets, Slack, or your CRM&mdash;no monthly SaaS subscription required.</p>
+
+  <div class="pill-row">
+    <span class="pill">5 Free n8n JSONs</span>
+    <span class="pill">MIT Licensed</span>
+    <span class="pill">$0.0005&ndash;$0.001 / Event</span>
+    <span class="pill">Zero Community Nodes</span>
+    <span class="pill">Node.js &amp; Python Snippets Included</span>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn primary" href="release/apify-n8n-automation-templates-v1.0.zip" download>Download Full Pack (.zip)</a>
+    <a class="btn" href="https://apify.com/0xnut6" rel="noopener">Browse All 5 Apify Actors &rarr;</a>
+    <a class="btn" href="https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/">Compare PPE vs SaaS Cost &rarr;</a>
+  </div>
+
+  <section id="workflows" aria-label="Workflow Templates">
+    <h2>5 Ready-to-Import n8n Workflow Templates</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="meta"><span>#01 Email Verification</span><span>&middot;</span><span>$0.0005 / verify-result</span></div>
+          <h3>Bulk Email MX, SPF, DMARC &amp; Typo Verifier</h3>
+          <p>Validates email lists for MX records, SPF/DMARC posture, disposable domains, and common typos, then splits clean leads vs risky addresses for Sheets or CRM routing.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="workflows/01-email-mx-verifier-n8n.json" download>Download JSON</a>
+          <a class="btn" href="https://apify.com/0xnut6/apify-email-mx-verifier" rel="noopener">Apify Actor &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="meta"><span>#02 Ecommerce Intel</span><span>&middot;</span><span>$0.001 / extract-store</span></div>
+          <h3>Shopify Store &amp; Product Pricing Extractor</h3>
+          <p>Pulls Shopify store metadata, catalog pricing bands, currency, and product samples, then splits high-value targets vs standard stores automatically.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="workflows/02-shopify-store-intel-n8n.json" download>Download JSON</a>
+          <a class="btn" href="https://apify.com/0xnut6/apify-shopify-store-intel" rel="noopener">Apify Actor &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="meta"><span>#03 B2B Lead Enrichment</span><span>&middot;</span><span>$0.001 / extract-result</span></div>
+          <h3>Website Tech Stack, Pricing &amp; Contact Extractor</h3>
+          <p>Detects frameworks, analytics, pricing page signals, and public emails/socials from prospect URLs, flattening rows for instant CRM enrichment.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="workflows/03-website-tech-contact-extractor-n8n.json" download>Download JSON</a>
+          <a class="btn" href="https://apify.com/0xnut6/apify-website-tech-contact-extractor" rel="noopener">Apify Actor &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="meta"><span>#04 AI Search / GEO</span><span>&middot;</span><span>$0.0005 / audit-result</span></div>
+          <h3>AI Readiness &amp; GEO Auditor</h3>
+          <p>Audits domains for <code>llms.txt</code>, AI-crawler <code>robots.txt</code> rules, and structured JSON-LD readiness, routing low-scoring sites to an outreach or fix queue.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="workflows/04-ai-readiness-geo-auditor-n8n.json" download>Download JSON</a>
+          <a class="btn" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor" rel="noopener">Apify Actor &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="meta"><span>#05 DevSecOps</span><span>&middot;</span><span>$0.001 / audit-result</span></div>
+          <h3>MCP Security Auditor</h3>
+          <p>Scans Model Context Protocol server configurations for exposed secrets, unpinned <code>npx</code> packages, and unsafe permissions, flagging critical risks for Slack alerts.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="workflows/05-mcp-security-auditor-n8n.json" download>Download JSON</a>
+          <a class="btn" href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">Apify Actor &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="quickstart" aria-label="1-Click Import Guide">
+    <h2>4-Step n8n Import Guide</h2>
+    <div class="steps">
+      <div class="step"><strong>1. Download Workflow JSON</strong>Grab any of the 5 JSON files above (or the full ZIP pack with Node.js/Python snippets and input schemas).</div>
+      <div class="step"><strong>2. Import into n8n</strong>In n8n, open a blank workflow &rarr; top-right menu (&hellip;) &rarr; <em>Import from File</em> &rarr; select the JSON.</div>
+      <div class="step"><strong>3. Add Apify Token</strong>Open the HTTP Request node and set your Apify API token via Header Auth (<code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code>).</div>
+      <div class="step"><strong>4. Edit Inputs &amp; Run</strong>Replace the sample URLs/emails in the first Set node, click <em>Test Workflow</em>, and connect Sheets, Slack, or HubSpot.</div>
+    </div>
+    <div class="notice"><strong>No wasted spend:</strong> Invalid, unreachable, or timed-out inputs are not billed by these Pay-Per-Event Actors. Check each Actor&rsquo;s live Apify Store page for current event pricing and free monthly Apify platform credits.</div>
+  </section>
+
+  <section aria-label="Pricing Summary">
+    <h2>Pay-Per-Event Endpoint Reference</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Workflow</th><th>Actor Slug</th><th>PPE Price</th><th>Raw Schema</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01 Email Verifier</td><td><code>0xnut6/apify-email-mx-verifier</code></td><td>$0.0005 / event</td><td><a href="schemas/apify-email-mx-verifier.input_schema.json">input_schema.json</a></td></tr>
+          <tr><td>02 Shopify Intel</td><td><code>0xnut6/apify-shopify-store-intel</code></td><td>$0.001 / event</td><td><a href="schemas/apify-shopify-store-intel.input_schema.json">input_schema.json</a></td></tr>
+          <tr><td>03 Tech &amp; Contacts</td><td><code>0xnut6/apify-website-tech-contact-extractor</code></td><td>$0.001 / event</td><td><a href="schemas/apify-website-tech-contact-extractor.input_schema.json">input_schema.json</a></td></tr>
+          <tr><td>04 AI GEO Auditor</td><td><code>0xnut6/apify-ai-readiness-geo-auditor</code></td><td>$0.0005 / event</td><td><a href="schemas/apify-ai-readiness-geo-auditor.input_schema.json">input_schema.json</a></td></tr>
+          <tr><td>05 MCP Security</td><td><code>0xnut6/apify-mcp-security-auditor</code></td><td>$0.001 / event</td><td><a href="schemas/apify-mcp-security-auditor.input_schema.json">input_schema.json</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mcp" aria-label="MCP Endpoint">
+    <h2>Use All 5 Actors Directly via Apify MCP</h2>
+    <p class="lead">Using Claude Desktop, Cursor, or another MCP client instead of n8n? Connect all five public Actors through Apify&rsquo;s hosted MCP endpoint:</p>
+    <pre class="codebox">{
+  "mcpServers": {
+    "apify-0xnut6": {
+      "url": "https://mcp.apify.com?tools=0xnut6/apify-ai-readiness-geo-auditor,0xnut6/apify-email-mx-verifier,0xnut6/apify-mcp-security-auditor,0xnut6/apify-shopify-store-intel,0xnut6/apify-website-tech-contact-extractor",
+      "headers": {
+        "Authorization": "Bearer &lt;APIFY_TOKEN&gt;"
+      }
+    }
+  }
+}</pre>
+  </section>
+
+  <section id="more-free-tools" aria-label="More Free Tools">
+    <h2>More Free Tools</h2>
+    <div class="grid">
+      <article class="card"><div><h3><a href="https://kentsmallt.github.io/ai-creator-tools/">AI Creator Tools Hub</a></h3><p>16 free client-side browser calculators and utilities for Shopify profit, SRT subtitles, SPF/DMARC, quarterly taxes, and Apify vs SaaS cost.</p></div><a class="btn" href="https://kentsmallt.github.io/ai-creator-tools/">Open Hub &rarr;</a></article>
+      <article class="card"><div><h3><a href="https://kentsmallt.github.io/devsecops-kits/">DevSecOps &amp; AI Agent Kits</a></h3><p>Client-side MCP security scanner, prompt-injection tester, RulesGuard linter, and 6 business calculators.</p></div><a class="btn" href="https://kentsmallt.github.io/devsecops-kits/">Explore Kits &rarr;</a></article>
+      <article class="card"><div><h3><a href="https://kentsmallt.github.io/shorts-studio-mcp/">Shorts Studio MCP</a></h3><p>Zero-dependency local FFmpeg MCP server for Claude Desktop &amp; Cursor: 9:16 crop, safe-zone overlays, and burned-in captions.</p></div><a class="btn" href="https://kentsmallt.github.io/shorts-studio-mcp/">View MCP Server &rarr;</a></article>
+      <article class="card"><div><h3><a href="https://kentsmallt.github.io/rivalbrief/">RivalBrief Competitor Analyzer</a></h3><p>Compare your landing page against up to 3 competitors for pricing gaps, CTAs, social proof, and Markdown battlecards.</p></div><a class="btn" href="https://kentsmallt.github.io/rivalbrief/">Launch RivalBrief &rarr;</a></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  MIT-licensed free n8n templates &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="sitemap.xml">sitemap.xml</a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify Store</a> &middot; <a href="https://nutty230.gumroad.com/?utm_source=apify-n8n-templates&amp;utm_medium=footer" rel="noopener">Pro Kits on Gumroad</a>
+</footer>
+</body>
+</html>

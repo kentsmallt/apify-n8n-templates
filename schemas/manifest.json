@@ -1,0 +1,133 @@
+{
+  "pack": "apify-n8n-automation-templates",
+  "version": "1.0",
+  "owner": "0xnut6",
+  "actors": [
+    {
+      "slug": "apify-email-mx-verifier",
+      "title": "Bulk Email Verifier: MX, SPF, DMARC, Disposable & Typo Check",
+      "endpoint": "https://api.apify.com/v2/acts/0xnut6~apify-email-mx-verifier/run-sync-get-dataset-items",
+      "storeUrl": "https://apify.com/0xnut6/apify-email-mx-verifier",
+      "workflow": "workflows/01-email-mx-verifier-n8n.json",
+      "inputFields": [
+        "emails",
+        "domains",
+        "maxConcurrency",
+        "dnsTimeoutSeconds"
+      ],
+      "required": [],
+      "ppeEventPriceUsd": 0.0005,
+      "sampleInput": {
+        "emails": [
+          "hello@example.com",
+          "google.com",
+          "test@mailinator.com",
+          "user@gmial.com"
+        ],
+        "domains": [],
+        "maxConcurrency": 20,
+        "dnsTimeoutSeconds": 5
+      }
+    },
+    {
+      "slug": "apify-shopify-store-intel",
+      "title": "Shopify Store & Product Pricing Intelligence Extractor",
+      "endpoint": "https://api.apify.com/v2/acts/0xnut6~apify-shopify-store-intel/run-sync-get-dataset-items",
+      "storeUrl": "https://apify.com/0xnut6/apify-shopify-store-intel",
+      "workflow": "workflows/02-shopify-store-intel-n8n.json",
+      "inputFields": [
+        "urls",
+        "maxProductsSample",
+        "productLimit",
+        "maxConcurrency",
+        "timeoutSeconds"
+      ],
+      "required": [
+        "urls"
+      ],
+      "ppeEventPriceUsd": 0.001,
+      "sampleInput": {
+        "urls": [
+          "https://www.allbirds.com",
+          "https://www.gymshark.com"
+        ],
+        "maxProductsSample": 10,
+        "productLimit": 250,
+        "maxConcurrency": 5,
+        "timeoutSeconds": 12
+      }
+    },
+    {
+      "slug": "apify-website-tech-contact-extractor",
+      "title": "Website Tech Stack, Pricing & Contact Extractor",
+      "endpoint": "https://api.apify.com/v2/acts/0xnut6~apify-website-tech-contact-extractor/run-sync-get-dataset-items",
+      "storeUrl": "https://apify.com/0xnut6/apify-website-tech-contact-extractor",
+      "workflow": "workflows/03-website-tech-contact-extractor-n8n.json",
+      "inputFields": [
+        "urls",
+        "probeCommercialPaths",
+        "maxConcurrency",
+        "timeoutSeconds"
+      ],
+      "required": [],
+      "ppeEventPriceUsd": 0.001,
+      "sampleInput": {
+        "urls": [
+          "https://stripe.com",
+          "https://apify.com"
+        ],
+        "probeCommercialPaths": true,
+        "maxConcurrency": 5,
+        "timeoutSeconds": 12
+      }
+    },
+    {
+      "slug": "apify-ai-readiness-geo-auditor",
+      "title": "AI Readiness, GEO, llms.txt & Prompt-Injection Website Auditor",
+      "endpoint": "https://api.apify.com/v2/acts/0xnut6~apify-ai-readiness-geo-auditor/run-sync-get-dataset-items",
+      "storeUrl": "https://apify.com/0xnut6/apify-ai-readiness-geo-auditor",
+      "workflow": "workflows/04-ai-readiness-geo-auditor-n8n.json",
+      "inputFields": [
+        "urls",
+        "checkWellKnown",
+        "checkPromptInjection",
+        "maxConcurrency",
+        "timeoutSeconds"
+      ],
+      "required": [],
+      "ppeEventPriceUsd": 0.0005,
+      "sampleInput": {
+        "urls": [
+          "https://apify.com",
+          "https://stripe.com"
+        ],
+        "checkWellKnown": true,
+        "checkPromptInjection": true,
+        "maxConcurrency": 5,
+        "timeoutSeconds": 12
+      }
+    },
+    {
+      "slug": "apify-mcp-security-auditor",
+      "title": "MCP Security Auditor: Tool Poisoning, Prompt Injection, Leaked Secrets & Unpinned Packages",
+      "endpoint": "https://api.apify.com/v2/acts/0xnut6~apify-mcp-security-auditor/run-sync-get-dataset-items",
+      "storeUrl": "https://apify.com/0xnut6/apify-mcp-security-auditor",
+      "workflow": "workflows/05-mcp-security-auditor-n8n.json",
+      "inputFields": [
+        "targets",
+        "maxConcurrency",
+        "timeoutSeconds"
+      ],
+      "required": [],
+      "ppeEventPriceUsd": 0.001,
+      "sampleInput": {
+        "targets": [
+          "modelcontextprotocol/servers",
+          "https://example.com/.well-known/mcp.json"
+        ],
+        "maxConcurrency": 5,
+        "timeoutSeconds": 12
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Apify n8n Automation Templates
+
+> Five free, MIT-licensed, ready-to-import n8n JSON workflow templates calling 0xnut6 Pay-Per-Event Apify Actors ($0.0005-$0.001 per completed event).
+
+## Templates & Downloads
+
+- [Apify n8n Templates Home](https://kentsmallt.github.io/apify-n8n-templates/): Download all 5 n8n JSON workflows, input schemas, and Node.js/Python snippets.
+- [01 Email MX Verifier Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/01-email-mx-verifier-n8n.json): Calls 0xnut6/apify-email-mx-verifier ($0.0005/event).
+- [02 Shopify Store Intel Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/02-shopify-store-intel-n8n.json): Calls 0xnut6/apify-shopify-store-intel ($0.001/event).
+- [03 Website Tech & Contact Extractor Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/03-website-tech-contact-extractor-n8n.json): Calls 0xnut6/apify-website-tech-contact-extractor ($0.001/event).
+- [04 AI Readiness GEO Auditor Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/04-ai-readiness-geo-auditor-n8n.json): Calls 0xnut6/apify-ai-readiness-geo-auditor ($0.0005/event).
+- [05 MCP Security Auditor Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/05-mcp-security-auditor-n8n.json): Calls 0xnut6/apify-mcp-security-auditor ($0.001/event).
+
+## Live Public Apify Actors
+
+- [0xnut6 Apify Store](https://apify.com/0xnut6)
+- [Bulk Email MX, SPF, DMARC & Typo Verifier](https://apify.com/0xnut6/apify-email-mx-verifier)
+- [Shopify Store & Product Pricing Intelligence Extractor](https://apify.com/0xnut6/apify-shopify-store-intel)
+- [Website Tech Stack, Pricing & Contact Extractor](https://apify.com/0xnut6/apify-website-tech-contact-extractor)
+- [AI Readiness & GEO Auditor](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor)
+- [MCP Security Auditor](https://apify.com/0xnut6/apify-mcp-security-auditor)
+
+## More Free Tools & Pro Kits
+
+- [AI Creator Tools Hub](https://kentsmallt.github.io/ai-creator-tools/)
+- [Apify vs SaaS Scraper Cost Calculator](https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/)
+- [DevSecOps & AI Agent Kits](https://kentsmallt.github.io/devsecops-kits/)
+- [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/)
+- [RivalBrief Competitor Analyzer](https://kentsmallt.github.io/rivalbrief/)
+- [Pro Kits on Gumroad](https://nutty230.gumroad.com/)

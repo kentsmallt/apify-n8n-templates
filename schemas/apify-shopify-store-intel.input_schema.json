@@ -1,0 +1,55 @@
+{
+  "title": "Shopify Store & Product Pricing Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Storefront URLs",
+      "type": "array",
+      "description": "List of Shopify storefront URLs or domains to analyze.",
+      "editor": "stringList",
+      "default": [
+        "https://www.allbirds.com",
+        "https://www.gymshark.com"
+      ],
+      "prefill": [
+        "https://www.allbirds.com"
+      ]
+    },
+    "maxProductsSample": {
+      "title": "Sample products to return per store",
+      "type": "integer",
+      "description": "Maximum number of sample product records included in each output item (1\u201350).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "productLimit": {
+      "title": "Products to fetch from /products.json",
+      "type": "integer",
+      "description": "Number of products fetched from /products.json for pricing & inventory statistics (10\u2013250).",
+      "default": 250,
+      "minimum": 10,
+      "maximum": 250
+    },
+    "maxConcurrency": {
+      "title": "Max concurrent requests",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Max concurrent requests"
+    },
+    "timeoutSeconds": {
+      "title": "HTTP timeout (seconds)",
+      "type": "number",
+      "default": 12,
+      "minimum": 3,
+      "maximum": 60,
+      "description": "HTTP timeout (seconds)"
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}
