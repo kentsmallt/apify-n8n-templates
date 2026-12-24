@@ -162,9 +162,9 @@
     },
     {
       "parameters": {
-        "content": "## 04 AI Readiness / GEO Lead Audit (Apify apify-ai-readiness-geo-auditor)\n\n**Setup in 3 steps**\n1. Set the environment variable APIFY_TOKEN for your n8n instance (your Apify API token: Apify Console > Settings > API & Integrations). The HTTP Request node sends the header Authorization = {{ \"Bearer \" + $env.APIFY_TOKEN }}. No token is stored in this file.\n   Alternative: if your n8n blocks $env in expressions, switch the HTTP Request node Authentication to Generic Credential Type > Header Auth with Name Authorization and Value Bearer <your token>, and remove the Authorization header parameter.\n2. Open the Inputs node and replace the sample values. Edit the 'urls' list with websites to audit for AI-search / GEO readiness.\n3. Click Execute workflow. Results are flattened into Sheet / CRM-ready rows and split into two outputs.\n\nActor: AI Readiness, GEO, llms.txt & Prompt-Injection Website Auditor\nhttps://apify.com/0xnut6/apify-ai-readiness-geo-auditor\nEndpoint: POST https://api.apify.com/v2/acts/0xnut6~apify-ai-readiness-geo-auditor/run-sync-get-dataset-items (synchronous, returns dataset items as a JSON array)\n\nAccepted input fields (Actor input schema):\n- urls (array)\n- checkWellKnown (boolean)\n- checkPromptInjection (boolean)\n- maxConcurrency (integer, min 1, max 20)\n- timeoutSeconds (number, min 3, max 30)\nRequired: none\n\nCost: Pay-Per-Event, about 0.0005 USD per completed audit-result (see the live Store page for current pricing). Failed or invalid inputs are not charged.\n\nMore tools: https://nutty230.gumroad.com/",
-        "height": 640,
-        "width": 560,
+        "content": "## 04 AI Readiness / GEO Lead Audit (Apify apify-ai-readiness-geo-auditor)\n\n### How it works\nManual Trigger starts the run. The **Inputs** node holds the sample website list. **Run Apify apify-ai-readiness-geo-auditor** calls the public Actor synchronously and scores how ready each site is for AI search and generative engine optimization (GEO), including llms.txt, structured data and prompt-injection exposure, then assigns a letter grade. **Format Rows** flattens each audit into Sheet / CRM-ready columns. **Route Results** sends grade C/D/F sites to **Outreach Opportunities** and grade A/B or unscored sites to **Healthy**.\n\n### Setup steps\n1. Get your Apify API token (Apify Console > Settings > API & Integrations) and set the environment variable **APIFY_TOKEN** on your n8n. The HTTP Request node sends the header \\`Authorization = {{ \"Bearer \" + $env.APIFY_TOKEN }}\\`. No token is stored in this file.\n   **Header Auth alternative:** if your n8n blocks $env in expressions, set the HTTP Request node Authentication to *Generic Credential Type > Header Auth*, create a credential: Name \\`Authorization\\` and Value \\`Bearer <your token>\\`, then remove the Authorization header parameter.\n2. Open the **Inputs** node and replace the sample values. Edit the 'urls' list with websites to audit for AI-search / GEO readiness.\n3. Click **Execute workflow**, then use **Outreach Opportunities** as a prospect list for GEO or SEO services.\n\n**Actor:** AI Readiness, GEO, llms.txt & Prompt-Injection Website Auditor\nhttps://apify.com/0xnut6/apify-ai-readiness-geo-auditor\n**Endpoint:** POST https://api.apify.com/v2/acts/0xnut6~apify-ai-readiness-geo-auditor/run-sync-get-dataset-items (synchronous, returns dataset items as a JSON array)\n\n**Accepted input fields (Actor input schema):**\n- urls (array)\n- checkWellKnown (boolean)\n- checkPromptInjection (boolean)\n- maxConcurrency (integer, min 1, max 20)\n- timeoutSeconds (number, min 3, max 30)\nRequired: none\n\n**Cost:** Pay-Per-Event, about 0.0005 USD per completed audit-result (see the live Store page for current pricing). Failed or invalid inputs are not charged.\n\nMore tools: https://nutty230.gumroad.com/",
+        "height": 1000,
+        "width": 720,
         "color": 4
       },
       "id": "a92279b8-5ece-57cf-97f7-d7d30193fc29",
@@ -173,7 +173,7 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -420
+        -840
       ]
     }
   ],

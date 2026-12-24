@@ -4,7 +4,9 @@
 
 ## Templates & Downloads
 
-- [Apify n8n Templates Home](https://kentsmallt.github.io/apify-n8n-templates/): Download all 5 n8n JSON workflows, input schemas, and Node.js/Python snippets.
+- [Apify n8n Templates Home](https://kentsmallt.github.io/apify-n8n-templates/): v1.0.1 release — 5 compliant n8n JSON workflows (290–298 char Sticky Notes + HTTP Header Auth setup), input schemas, and Node.js/Python snippets.
+- [v1.0.1 Release ZIP](https://kentsmallt.github.io/apify-n8n-templates/release/apify-n8n-automation-templates-v1.0.zip): Full pack ZIP (SHA-256: e9fcb55fecd6c9bca795dd98e3990d09209760a21ba9e2139b5af91d3cc1ee93).
+- [SHA256SUMS.txt](https://kentsmallt.github.io/apify-n8n-templates/release/SHA256SUMS.txt): Verified checksum for v1.0.1 release ZIP.
 - [01 Email MX Verifier Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/01-email-mx-verifier-n8n.json): Calls 0xnut6/apify-email-mx-verifier ($0.0005/event).
 - [02 Shopify Store Intel Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/02-shopify-store-intel-n8n.json): Calls 0xnut6/apify-shopify-store-intel ($0.001/event).
 - [03 Website Tech & Contact Extractor Workflow JSON](https://kentsmallt.github.io/apify-n8n-templates/workflows/03-website-tech-contact-extractor-n8n.json): Calls 0xnut6/apify-website-tech-contact-extractor ($0.001/event).

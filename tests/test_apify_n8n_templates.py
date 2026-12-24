@@ -376,10 +376,20 @@ class TestHygiene(unittest.TestCase):
 
     def test_no_junk_files(self):
         for p in ROOT.rglob("*"):
-            if "release" in p.relative_to(ROOT).parts:
+            rel_parts = p.relative_to(ROOT).parts
+            if any(part in {"release", "__pycache__", ".pytest_cache"} for part in rel_parts):
                 continue
-            self.assertNotIn(p.name, {"__pycache__", ".pytest_cache", ".DS_Store"})
+            self.assertNotIn(p.name, {".DS_Store", "Thumbs.db"})
             self.assertNotEqual(p.suffix, ".pyc")
+        if ZIP_PATH.exists():
+            with zipfile.ZipFile(ZIP_PATH) as zf:
+                for name in zf.namelist():
+                    parts = Path(name).parts
+                    self.assertFalse(
+                        any(part in {"__pycache__", ".pytest_cache", ".DS_Store", "Thumbs.db"} for part in parts)
+                        or name.endswith(".pyc"),
+                        f"junk entry in release ZIP: {name}",
+                    )
 
 
 def expected_zip_members():
@@ -392,6 +402,7 @@ def expected_zip_members():
     return sorted(members)
 
 
+@unittest.skipUnless((ROOT / "build_release.py").exists(), "release archive checks apply in source repo")
 class TestReleaseZip(unittest.TestCase):
     def test_zip_exists_and_is_intact(self):
         self.assertTrue(ZIP_PATH.exists(), ZIP_PATH)
@@ -411,6 +422,109 @@ class TestReleaseZip(unittest.TestCase):
         line = SUMS_PATH.read_text(encoding="utf-8").strip().splitlines()[0]
         self.assertEqual(line.split()[0], digest)
         self.assertEqual(line.split()[-1].lstrip("*"), ZIP_PATH.name)
+
+
+# --- Round 10: n8n Creator Hub compliance ---------------------------------
+STICKY_MIN_WORDS = 100
+STICKY_MAX_WORDS = 300
+STICKY_REQUIRED_PHRASES = ("How it works", "Setup steps", "$env.APIFY_TOKEN")
+VALID_ACTOR_IDS = {f"0xnut6~{s}" for s in SLUGS}
+WRONG_OWNER_PREFIX = "kentsmallt" + "~"
+LEGACY_FILES = {
+    "n8n-ai-geo-lead-enrichment.json": "0xnut6~apify-ai-readiness-geo-auditor",
+    "n8n-email-hygiene-pipeline.json": "0xnut6~apify-email-mx-verifier",
+    "n8n-mcp-security-gate.json": "0xnut6~apify-mcp-security-auditor",
+}
+ACTS_URL = re.compile(r"https://api\.apify\.com/v2/acts/([^/\s\"'\`]+)/")
+
+
+def legacy_dir():
+    """Locate the sibling legacy folder; return None when absent (e.g. extracted /tmp ZIP)."""
+    candidates = []
+    env = os.environ.get("APIFY_N8N_LEGACY_DIR")
+    if env:
+        candidates.append(Path(env))
+    candidates.append(ROOT.parents[1] / "apify-n8n-templates" if len(ROOT.parents) > 1 else ROOT / "apify-n8n-templates")
+    candidates.append(Path("/workspace/money-swarm/apify-n8n-templates"))
+    for c in candidates:
+        if c.is_dir():
+            return c
+    return None
+
+
+def sticky_notes(wf):
+    return [n for n in wf["nodes"] if n["type"] == "n8n-nodes-base.stickyNote"]
+
+
+class TestCreatorHubStickyNotes(unittest.TestCase):
+    def test_each_workflow_has_compliant_sticky_note(self):
+        for slug, rel in WORKFLOWS.items():
+            with self.subTest(slug=slug):
+                notes = sticky_notes(load(rel))
+                self.assertTrue(notes, f"{rel}: no sticky note")
+                contents = [n["parameters"].get("content", "") for n in notes]
+                main = max(contents, key=lambda c: len(c.split()))
+                words = len(main.split())
+                self.assertGreater(words, STICKY_MIN_WORDS, f"{rel}: {words} words")
+                self.assertLess(words, STICKY_MAX_WORDS, f"{rel}: {words} words")
+                for phrase in STICKY_REQUIRED_PHRASES:
+                    self.assertIn(phrase, main, f"{rel}: missing {phrase!r}")
+                self.assertIn("Header Auth", main, f"{rel}: missing Header Auth alternative")
+
+    def test_sticky_note_box_is_generously_sized(self):
+        for slug, rel in WORKFLOWS.items():
+            with self.subTest(slug=slug):
+                wf = load(rel)
+                node_top = min(n["position"][1] for n in wf["nodes"] if n["type"] != "n8n-nodes-base.stickyNote")
+                for n in sticky_notes(wf):
+                    p = n["parameters"]
+                    self.assertGreaterEqual(p.get("width", 0), 640, rel)
+                    self.assertGreaterEqual(p.get("height", 0), 900, rel)
+                    # markdown lines wrap at roughly 95 chars in a 720px note; estimate rendered lines
+                    lines = 0
+                    for raw in p.get("content", "").split("\n"):
+                        lines += max(1, -(-len(raw) // 90))
+                    self.assertLessEqual(lines * 22 + 60, p["height"], f"{rel}: sticky note may overflow")
+                    right = n["position"][0] + p["width"]
+                    below = [
+                        m for m in wf["nodes"]
+                        if m["type"] != "n8n-nodes-base.stickyNote"
+                        and m["position"][0] < right
+                        and m["position"][0] + 240 > n["position"][0]
+                    ]
+                    top_below = min(m["position"][1] for m in below)
+                    self.assertLessEqual(n["position"][1] + p["height"], top_below, f"{rel}: sticky overlaps nodes")
+
+
+@unittest.skipUnless(legacy_dir() is not None, "legacy apify-n8n-templates folder not present")
+class TestLegacyWorkflowsFixed(unittest.TestCase):
+    def test_legacy_files_valid_and_use_live_actor_ids(self):
+        base = legacy_dir()
+        for name, expected in LEGACY_FILES.items():
+            with self.subTest(file=name):
+                path = base / name
+                self.assertTrue(path.is_file(), path)
+                text = path.read_text(encoding="utf-8")
+                wf = json.loads(text)
+                self.assertIsInstance(wf.get("nodes"), list)
+                self.assertNotIn(WRONG_OWNER_PREFIX, text, f"{name}: still references {WRONG_OWNER_PREFIX}")
+                ids = ACTS_URL.findall(text)
+                self.assertTrue(ids, f"{name}: no Apify acts endpoint")
+                for actor_id in ids:
+                    self.assertIn(actor_id, VALID_ACTOR_IDS, f"{name}: unexpected actor id {actor_id}")
+                self.assertIn(expected, ids, f"{name}: expected {expected}")
+                http = [n for n in wf["nodes"] if n["type"] == "n8n-nodes-base.httpRequest"]
+                self.assertEqual(len(http), 1)
+                self.assertEqual(
+                    http[0]["parameters"]["url"],
+                    f"https://api.apify.com/v2/acts/{expected}/run-sync-get-dataset-items",
+                )
+
+    def test_legacy_folder_has_zero_wrong_ids(self):
+        base = legacy_dir()
+        for path in sorted(base.rglob("*")):
+            if path.is_file():
+                self.assertNotIn(WRONG_OWNER_PREFIX, path.read_text(encoding="utf-8", errors="replace"), str(path))
 
 
 if __name__ == "__main__":
