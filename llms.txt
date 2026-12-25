@@ -30,3 +30,11 @@
 - [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/)
 - [RivalBrief Competitor Analyzer](https://kentsmallt.github.io/rivalbrief/)
 - [Pro Kits on Gumroad](https://nutty230.gumroad.com/)
+
+## Flagship Platform & AI-Agent Discovery
+
+- [MarginLumen Official Hub](https://marginlumen.com/): Agent-first security posture, Shopify compliance & tariff intelligence.
+- [MarginLumen agent.json](https://marginlumen.com/.well-known/agent.json): Canonical AI-Agent manifest.
+- [MarginLumen openapi.json](https://marginlumen.com/openapi.json): OpenAPI 3.1.0 specification.
+- [Apify n8n Templates agent.json](https://kentsmallt.github.io/apify-n8n-templates/agent.json): Machine-callable MCP definitions for all 5 public Actors.
+- [ShopSpy Shopify Inspector Pro ($19)](https://nutty230.gumroad.com/l/shopspy-shopify-pro): 1-click Shopify store pricing & app stack lifetime license.
