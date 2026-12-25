@@ -38,3 +38,9 @@
 - [MarginLumen openapi.json](https://marginlumen.com/openapi.json): OpenAPI 3.1.0 specification.
 - [Apify n8n Templates agent.json](https://kentsmallt.github.io/apify-n8n-templates/agent.json): Machine-callable MCP definitions for all 5 public Actors.
 - [ShopSpy Shopify Inspector Pro ($19)](https://nutty230.gumroad.com/l/shopspy-shopify-pro): 1-click Shopify store pricing & app stack lifetime license.
+
+## Done-For-You Fixed-Price Services (24–48h Turnaround)
+- MarginLumen Services Hub: https://marginlumen.com/services/
+- $79 USD (24h): n8n Workflow Fix or 2-App Automation Setup
+- $99 USD (24h): 1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit
+- $149 USD (48h): Shopify True Net Margin + 3-Competitor Pricing Snapshot

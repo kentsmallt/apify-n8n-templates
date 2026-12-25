@@ -139,5 +139,29 @@
       "price_usd": "29/79",
       "url": "https://nutty230.gumroad.com/l/shorts-studio-mcp-pro"
     }
-  ]
+  ],
+  "fixed_price_services": {
+    "url": "https://marginlumen.com/services/",
+    "billing": "Fixed price, pay only after scope confirmation; 100% money-back if 24-48h SLA missed",
+    "packages": [
+      {
+        "name": "n8n Workflow Fix or 2-App Automation Setup",
+        "price_usd": 79,
+        "turnaround_hours": 24,
+        "url": "https://marginlumen.com/services/"
+      },
+      {
+        "name": "1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit",
+        "price_usd": 99,
+        "turnaround_hours": 24,
+        "url": "https://marginlumen.com/services/"
+      },
+      {
+        "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
+        "price_usd": 149,
+        "turnaround_hours": 48,
+        "url": "https://marginlumen.com/services/"
+      }
+    ]
+  }
 }
